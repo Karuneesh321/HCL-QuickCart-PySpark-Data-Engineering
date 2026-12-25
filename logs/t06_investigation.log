@@ -1,0 +1,61 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 09:55:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+======================================================================
+T06 - BEFORE CLEANSING
+======================================================================
+Malformed or missing order dates: 100
+Missing customer IDs: 100
+
+Malformed date examples:
++-----------+------------+-----------+
+|order_id   |order_date  |customer_id|
++-----------+------------+-----------+
+|ORD00000875|invalid-date|CUST005910 |
+|ORD00001451|invalid-date|CUST005699 |
+|ORD00002040|invalid-date|CUST006529 |
+|ORD00004056|invalid-date|CUST001698 |
+|ORD00005285|invalid-date|CUST008037 |
++-----------+------------+-----------+
+only showing top 5 rows
+
+
+Missing customer examples:
++-----------+----------+-----------+
+|order_id   |order_date|customer_id|
++-----------+----------+-----------+
+|ORD00000546|2026-08-16|NULL       |
+|ORD00000616|2026-04-08|NULL       |
+|ORD00001509|2026-01-18|NULL       |
+|ORD00002206|2026-02-04|NULL       |
+|ORD00007249|2026-01-29|NULL       |
++-----------+----------+-----------+
+only showing top 5 rows
+
+
+======================================================================
+T06 - AFTER CLEANSING
+======================================================================
+Malformed or missing order dates: Before=100, After=0, Quarantined=100, PASS
+Missing customer IDs: Before=100, After=0, Quarantined=100, PASS
+
+Quarantined record examples:
++-----------+------------+-----------+-------------------+
+|order_id   |order_date  |customer_id|rejection_reason   |
++-----------+------------+-----------+-------------------+
+|ORD00006032|invalid-date|CUST007207 |INVALID_ORDER_DATE |
+|ORD00008042|2026-03-29  |NULL       |MISSING_CUSTOMER_ID|
+|ORD00009665|2026-01-16  |NULL       |MISSING_CUSTOMER_ID|
+|ORD00018684|2026-05-07  |NULL       |MISSING_CUSTOMER_ID|
+|ORD00020345|invalid-date|CUST009232 |INVALID_ORDER_DATE |
+|ORD00030187|invalid-date|CUST005479 |INVALID_ORDER_DATE |
+|ORD00031296|2026-03-31  |NULL       |MISSING_CUSTOMER_ID|
+|ORD00035009|invalid-date|CUST008942 |INVALID_ORDER_DATE |
++-----------+------------+-----------+-------------------+
+only showing top 8 rows
+
+
+T06 checks: 2/2
+T06 Investigation Result: PASS
+======================================================================
+2026-12-25 09:55:42,526 | INFO | Closing down clientserver connection

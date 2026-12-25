@@ -1,0 +1,3 @@
+check,before,after,quarantined,status
+Malformed or missing order dates,100,0,100,PASS
+Missing customer IDs,100,0,100,PASS

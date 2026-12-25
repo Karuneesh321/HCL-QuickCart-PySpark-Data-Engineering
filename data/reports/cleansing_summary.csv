@@ -1,0 +1,6 @@
+dataset,source_records,clean_records,rejected_records,duplicate_rejections,reconciliation_status
+customers,10020,10000,20,20,PASS
+products,1010,1000,10,10,PASS
+orders,100200,99200,1000,200,PASS
+payments,95200,95200,0,0,PASS
+deliveries,90000,89950,50,0,PASS
