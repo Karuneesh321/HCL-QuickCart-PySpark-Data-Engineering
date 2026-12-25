@@ -1,3 +1,4 @@
+
 import csv
 import time
 
@@ -69,6 +70,7 @@ def summarize_payments(payments):
     )
 
 
+# OPTIMIZED DELIVERY SUMMARY
 def summarize_deliveries(deliveries):
     window = Window.partitionBy("order_id").orderBy(
         F.col("delivery_date").desc_nulls_last(),
@@ -76,24 +78,30 @@ def summarize_deliveries(deliveries):
         F.col("delivery_id").desc()
     )
 
-    counts = deliveries.groupBy("order_id").agg(
-        F.count("*").alias("delivery_record_count")
-    )
+    count_window = Window.partitionBy("order_id")
 
-    latest = (
-        deliveries.withColumn(
-            "_rank", F.row_number().over(window)
+    return (
+        deliveries
+        .withColumn(
+            "delivery_record_count",
+            F.count("*").over(count_window)
+        )
+        .withColumn(
+            "_rank",
+            F.row_number().over(window)
         )
         .filter(F.col("_rank") == 1)
         .select(
-            "order_id", "delivery_id",
-            "dispatch_date", "delivery_date",
-            "delivery_status", "courier_partner",
-            "delivery_duration_days"
+            "order_id",
+            "delivery_id",
+            "dispatch_date",
+            "delivery_date",
+            "delivery_status",
+            "courier_partner",
+            "delivery_duration_days",
+            "delivery_record_count"
         )
     )
-
-    return latest.join(counts, "order_id", "inner")
 
 
 def integrate(sources):
