@@ -1,0 +1,141 @@
+﻿{
+    "status":  "PASS",
+    "sheets":  [
+                   "Executive Summary",
+                   "Sales Overview",
+                   "Product Analysis",
+                   "Customer Analysis",
+                   "Payment Analysis",
+                   "Delivery Analysis",
+                   "Data Quality",
+                   "Source Data"
+               ],
+    "metrics":  {
+                    "orders":  99200,
+                    "order_lines":  99200,
+                    "gross_sales":  3661254564.7600331,
+                    "discounts":  364646961.580004,
+                    "net_sales":  3296607603.1799855
+                },
+    "check_count":  9,
+    "checks":  [
+                   {
+                       "name":  "Order-line count vs integration report",
+                       "expected":  99200,
+                       "actual":  99200,
+                       "status":  "PASS",
+                       "formula":  "=COUNTA(QuickCartLines[order_line_id])"
+                   },
+                   {
+                       "name":  "Unique order lines vs integration report",
+                       "expected":  99200,
+                       "actual":  99200,
+                       "status":  "PASS",
+                       "formula":  "=COUNTA(UNIQUE(QuickCartLines[order_line_id]))"
+                   },
+                   {
+                       "name":  "Gross sales vs integration report",
+                       "expected":  3661254564.76,
+                       "actual":  3661254564.7600331,
+                       "status":  "PASS",
+                       "formula":  "=SUM(QuickCartLines[gross_amount])"
+                   },
+                   {
+                       "name":  "Discount vs integration report",
+                       "expected":  364646961.58,
+                       "actual":  364646961.580004,
+                       "status":  "PASS",
+                       "formula":  "=SUM(QuickCartLines[discount])"
+                   },
+                   {
+                       "name":  "Net sales vs integration report",
+                       "expected":  3296607603.18,
+                       "actual":  3296607603.1799855,
+                       "status":  "PASS",
+                       "formula":  "=SUM(QuickCartLines[net_sales])"
+                   },
+                   {
+                       "name":  "Missing payment orders vs reconciliation",
+                       "expected":  5052,
+                       "actual":  5052,
+                       "status":  "PASS",
+                       "formula":  "=COUNTIF(QuickCartOrders[payment_missing],TRUE)"
+                   },
+                   {
+                       "name":  "Missing delivery orders vs reconciliation",
+                       "expected":  10071,
+                       "actual":  10071,
+                       "status":  "PASS",
+                       "formula":  "=COUNTIF(QuickCartOrders[delivery_missing],TRUE)"
+                   },
+                   {
+                       "name":  "Unmatched payment records vs reconciliation",
+                       "expected":  853,
+                       "actual":  853,
+                       "status":  "PASS",
+                       "formula":  "853"
+                   },
+                   {
+                       "name":  "Unmatched delivery records vs reconciliation",
+                       "expected":  821,
+                       "actual":  821,
+                       "status":  "PASS",
+                       "formula":  "821"
+                   }
+               ],
+    "chart_count":  7,
+    "charts":  [
+                   {
+                       "sheet":  "Sales Overview",
+                       "title":  "Monthly net sales",
+                       "series":  [
+                                      "=SERIES(\u0027Sales Overview\u0027!$F$6,\u0027Sales Overview\u0027!$B$7:$B$18,\u0027Sales Overview\u0027!$F$7:$F$18,1)"
+                                  ]
+                   },
+                   {
+                       "sheet":  "Sales Overview",
+                       "title":  "Daily net sales",
+                       "series":  [
+                                      "=SERIES(\u0027Sales Overview\u0027!$G$24,\u0027Sales Overview\u0027!$B$25:$B$382,\u0027Sales Overview\u0027!$G$25:$G$382,1)"
+                                  ]
+                   },
+                   {
+                       "sheet":  "Product Analysis",
+                       "title":  "Net sales by category",
+                       "series":  [
+                                      "=SERIES(\u0027Product Analysis\u0027!$D$6,\u0027Product Analysis\u0027!$B$7:$B$13,\u0027Product Analysis\u0027!$D$7:$D$13,1)"
+                                  ]
+                   },
+                   {
+                       "sheet":  "Product Analysis",
+                       "title":  "Top 10 products by net sales",
+                       "series":  [
+                                      "=SERIES(\u0027Product Analysis\u0027!$F$17,\u0027Product Analysis\u0027!$C$18:$C$27,\u0027Product Analysis\u0027!$F$18:$F$27,1)"
+                                  ]
+                   },
+                   {
+                       "sheet":  "Customer Analysis",
+                       "title":  "Top 10 customers by net sales",
+                       "series":  [
+                                      "=SERIES(\u0027Customer Analysis\u0027!$F$6,\u0027Customer Analysis\u0027!$C$7:$C$16,\u0027Customer Analysis\u0027!$F$7:$F$16,1)"
+                                  ]
+                   },
+                   {
+                       "sheet":  "Payment Analysis",
+                       "title":  "Orders by payment status",
+                       "series":  [
+                                      "=SERIES(\u0027Payment Analysis\u0027!$C$6,\u0027Payment Analysis\u0027!$B$7:$B$10,\u0027Payment Analysis\u0027!$C$7:$C$10,1)"
+                                  ]
+                   },
+                   {
+                       "sheet":  "Delivery Analysis",
+                       "title":  "Orders by delivery status",
+                       "series":  [
+                                      "=SERIES(\u0027Delivery Analysis\u0027!$C$6,\u0027Delivery Analysis\u0027!$B$7:$B$11,\u0027Delivery Analysis\u0027!$C$7:$C$11,1)"
+                                  ]
+                   }
+               ],
+    "source_first_order_line_id":  "LINE00000031",
+    "source_matches_csv":  true,
+    "reopened_in_excel":  true
+}

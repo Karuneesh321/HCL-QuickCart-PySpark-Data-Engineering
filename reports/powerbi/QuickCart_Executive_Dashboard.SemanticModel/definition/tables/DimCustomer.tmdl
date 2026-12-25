@@ -1,0 +1,21 @@
+table 'DimCustomer'
+
+	column 'customer_id'
+		dataType: string
+		sourceColumn: 'customer_id'
+		summarizeBy: none
+
+	column 'customer_name'
+		dataType: string
+		sourceColumn: 'customer_name'
+		summarizeBy: none
+
+	partition "DimCustomer" = m
+		mode: import
+		source =
+			let
+			    Source = #"FactOrderLine",
+			    Selected = Table.SelectColumns(Source, {"customer_id", "customer_name"}),
+			    Distinct = Table.Distinct(Selected)
+			in
+			    Distinct

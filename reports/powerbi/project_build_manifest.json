@@ -1,0 +1,14 @@
+{
+  "pages": 5,
+  "visuals": 23,
+  "tables": [
+    "FactOrderLine",
+    "FactOrder",
+    "DimProduct",
+    "DimCustomer",
+    "DimDate",
+    "Reconciliation"
+  ],
+  "relationships": 5,
+  "source": "C:\\Users\\ASUS\\HCL-QuickCart-PySpark-Data-Engineering\\reports\\dashboard"
+}

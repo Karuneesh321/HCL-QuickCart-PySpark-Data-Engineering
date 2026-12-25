@@ -1,0 +1,109 @@
+table 'FactOrderLine'
+
+	column 'order_id'
+		dataType: string
+		sourceColumn: 'order_id'
+		summarizeBy: none
+
+	column 'order_line_id'
+		dataType: string
+		sourceColumn: 'order_line_id'
+		summarizeBy: none
+
+	column 'product_id'
+		dataType: string
+		sourceColumn: 'product_id'
+		summarizeBy: none
+
+	column 'product_name'
+		dataType: string
+		sourceColumn: 'product_name'
+		summarizeBy: none
+
+	column 'category'
+		dataType: string
+		sourceColumn: 'category'
+		summarizeBy: none
+
+	column 'brand'
+		dataType: string
+		sourceColumn: 'brand'
+		summarizeBy: none
+
+	column 'customer_id'
+		dataType: string
+		sourceColumn: 'customer_id'
+		summarizeBy: none
+
+	column 'customer_name'
+		dataType: string
+		sourceColumn: 'customer_name'
+		summarizeBy: none
+
+	column 'order_date'
+		dataType: dateTime
+		sourceColumn: 'order_date'
+		summarizeBy: none
+
+	column 'quantity'
+		dataType: int64
+		sourceColumn: 'quantity'
+		summarizeBy: none
+
+	column 'unit_price'
+		dataType: double
+		sourceColumn: 'unit_price'
+		summarizeBy: none
+		formatString: "$"#,##0.00
+
+	column 'discount'
+		dataType: double
+		sourceColumn: 'discount'
+		summarizeBy: none
+		formatString: "$"#,##0.00
+
+	column 'gross_amount'
+		dataType: double
+		sourceColumn: 'gross_amount'
+		summarizeBy: none
+		formatString: "$"#,##0.00
+
+	column 'net_sales'
+		dataType: double
+		sourceColumn: 'net_sales'
+		summarizeBy: none
+		formatString: "$"#,##0.00
+
+	column 'channel'
+		dataType: string
+		sourceColumn: 'channel'
+		summarizeBy: none
+
+	measure 'Total Orders' = DISTINCTCOUNT(FactOrderLine[order_id])
+		formatString: #,##0
+
+	measure 'Order Lines' = COUNTROWS(FactOrderLine)
+		formatString: #,##0
+
+	measure 'Gross Sales' = SUM(FactOrderLine[gross_amount])
+		formatString: "$"#,##0.00
+
+	measure 'Discounts' = SUM(FactOrderLine[discount])
+		formatString: "$"#,##0.00
+
+	measure 'Net Sales' = SUM(FactOrderLine[net_sales])
+		formatString: "$"#,##0.00
+
+	measure 'Average Order Value' = DIVIDE([Net Sales], [Total Orders])
+		formatString: "$"#,##0.00
+
+	partition "FactOrderLine" = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\ASUS\HCL-QuickCart-PySpark-Data-Engineering\reports\dashboard\order_line_fact.csv"), [Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"order_line_id", type text}, {"product_id", type text}, {"product_name", type text}, {"category", type text}, {"brand", type text}, {"customer_id", type text}, {"customer_name", type text}, {"order_date", date}, {"quantity", Int64.Type}, {"unit_price", type number}, {"discount", type number}, {"gross_amount", type number}, {"net_sales", type number}, {"channel", type text}}, "en-US"),
+			    SelectedColumns = Table.SelectColumns(Typed, {"order_id", "order_line_id", "product_id", "product_name", "category", "brand", "customer_id", "customer_name", "order_date", "quantity", "unit_price", "discount", "gross_amount", "net_sales", "channel"})
+			in
+			    SelectedColumns

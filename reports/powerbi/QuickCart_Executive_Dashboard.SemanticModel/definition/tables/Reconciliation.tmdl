@@ -1,0 +1,37 @@
+table 'Reconciliation'
+
+	column 'check'
+		dataType: string
+		sourceColumn: 'check'
+		summarizeBy: none
+
+	column 'expected'
+		dataType: double
+		sourceColumn: 'expected'
+		summarizeBy: none
+
+	column 'actual'
+		dataType: double
+		sourceColumn: 'actual'
+		summarizeBy: none
+
+	column 'status'
+		dataType: string
+		sourceColumn: 'status'
+		summarizeBy: none
+
+	measure 'Reconciliation Checks Passed' = CALCULATE(COUNTROWS(Reconciliation), Reconciliation[status] = "PASS")
+		formatString: #,##0
+
+	measure 'Reconciliation Checks' = COUNTROWS(Reconciliation)
+		formatString: #,##0
+
+	partition "Reconciliation" = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\ASUS\HCL-QuickCart-PySpark-Data-Engineering\reports\dashboard\dashboard_validation.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"check", type text}, {"expected", type number}, {"actual", type number}, {"status", type text}}, "en-US")
+			in
+			    Typed
