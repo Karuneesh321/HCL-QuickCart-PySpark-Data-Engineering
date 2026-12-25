@@ -92,3 +92,47 @@ Record multiplication and revenue inflation eliminated.
 - [Investigation Script](../src/investigate_t03.py)
 - [Investigation Report](../data/reports/t03_investigation.csv)
 - [Execution Log](../logs/t03_investigation.log)
+
+---
+
+## T08 - Duplicate Records During Pipeline Reruns
+
+### Problem
+Repeated pipeline execution can introduce duplicate
+records if generated datasets are appended repeatedly.
+
+### Potential Root Cause
+Append-based writes without business-key deduplication
+or previously processed record tracking.
+
+### Full-Refresh Resolution
+- Use overwrite mode for generated datasets.
+- Enforce business-key uniqueness during cleansing.
+- Validate integrated order-line uniqueness.
+- Compare record counts and financial totals.
+- Independently compare all generated datasets.
+
+### Actual Full-Refresh Results
+
+| Metric | Baseline | Rerun | Result |
+|---|---:|---:|---|
+| Order lines | 99200 | 99200 | PASS |
+| Unique order lines | 99200 | 99200 | PASS |
+| Net sales | 3296607603.18 | 3296607603.18 | PASS |
+| Missing records | 0 | 0 | PASS |
+| Additional records | 0 | 0 | PASS |
+| Dataset comparisons | 16 | 16 | PASS |
+
+### Observation
+Spark overwrite mode regenerated 105 Parquet files
+with different physical filenames. Independent logical
+comparison confirmed that the datasets were unchanged.
+
+### Evidence
+- [Full Refresh Validation](screenshots/Deekshith/24_Full_Refresh_Validation.png)
+- [Validation Report](../data/reports/full_refresh_validation.csv)
+- [Validation Script](../src/verify_full_refresh.py)
+
+### Status
+Full-refresh rerun validation: 16/16 PASS.
+Incremental rerun validation remains pending.

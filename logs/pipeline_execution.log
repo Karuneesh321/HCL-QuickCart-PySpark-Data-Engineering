@@ -1,0 +1,229 @@
+======================================================================
+QuickCart PySpark ETL
+Run ID: 20261225T044119414510Z
+Spark master: local[2]
+Shuffle partitions: 8
+======================================================================
+
+======================================================================
+STARTING: M1_Ingestion
+======================================================================
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:11:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+==========================================================================================
+QUICKCART - M1 DISTRIBUTED INGESTION
+==========================================================================================
+Spark version: 3.5.3
+Spark master: local[2]
+2026-12-25 10:11:21,143 | INFO | Profiling dataset: customers
+customers    Rows=  10,020 Partitions=  1 Duplicates=  20 Missing keys=   0 PASS
+2026-12-25 10:11:22,387 | INFO | Profiling dataset: products
+products     Rows=   1,010 Partitions=  1 Duplicates=  10 Missing keys=   0 PASS
+2026-12-25 10:11:22,568 | INFO | Profiling dataset: orders
+orders       Rows= 100,200 Partitions=  2 Duplicates= 200 Missing keys=   0 PASS
+2026-12-25 10:11:23,136 | INFO | Profiling dataset: payments
+payments     Rows=  95,200 Partitions=  2 Duplicates=   0 Missing keys=   0 PASS
+2026-12-25 10:11:23,413 | INFO | Profiling dataset: deliveries
+deliveries   Rows=  90,000 Partitions=  2 Duplicates=   0 Missing keys=   0 PASS
+2026-12-25 10:11:23,631 | INFO | Report saved: /Users/nandithagn/Desktop/HCL-QuickCart-PySpark-Data-Engineering/data/reports/ingestion_summary.csv
+2026-12-25 10:11:23,631 | INFO | Report saved: /Users/nandithagn/Desktop/HCL-QuickCart-PySpark-Data-Engineering/data/reports/source_column_profile.csv
+
+------------------------------------------------------------------------------------------
+Datasets ingested: 5
+Total source records: 296,430
+Record count checks: 5/5
+Elapsed seconds: 4.12
+M1 Ingestion Result: PASS
+==========================================================================================
+
+ORDERS SOURCE SCHEMA
+root
+ |-- order_id: string (nullable = true)
+ |-- order_line_id: string (nullable = true)
+ |-- order_date: string (nullable = true)
+ |-- customer_id: string (nullable = true)
+ |-- product_id: string (nullable = true)
+ |-- quantity: string (nullable = true)
+ |-- unit_price: string (nullable = true)
+ |-- discount: string (nullable = true)
+ |-- channel: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- _corrupt_record: string (nullable = true)
+ |-- source_file: string (nullable = false)
+
+2026-12-25 10:11:24,092 | INFO | Closing down clientserver connection
+M1_Ingestion: PASS (5.11 seconds)
+
+======================================================================
+STARTING: M2_Cleansing
+======================================================================
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:11:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+=====================================================================================
+QUICKCART - M2 DATA CLEANSING
+=====================================================================================
+
+[Stage 27:=============================>                            (4 + 2) / 8]
+
+                                                                                
+customers    Source=  10,020 Clean=  10,000 Rejected=    20 PASS
+products     Source=   1,010 Clean=   1,000 Rejected=    10 PASS
+orders       Source= 100,200 Clean=  99,200 Rejected= 1,000 PASS
+payments     Source=  95,200 Clean=  95,200 Rejected=     0 PASS
+deliveries   Source=  90,000 Clean=  89,950 Rejected=    50 PASS
+-------------------------------------------------------------------------------------
+source_records: 296,430
+clean_records: 295,350
+rejected_records: 1,080
+duplicate_rejections: 230
+Reconciliation checks: 5/5 PASS
+Elapsed seconds: 8.35
+M2 Cleansing Result: PASS
+=====================================================================================
+2026-12-25 10:11:34,113 | INFO | Closing down clientserver connection
+M2_Cleansing: PASS (10.03 seconds)
+
+======================================================================
+STARTING: M3_Integration
+======================================================================
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:11:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+===========================================================================
+QUICKCART - M3 MULTI-SOURCE INTEGRATION
+===========================================================================
+26/12/25 10:11:37 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Order-line count preserved: Expected=99200, Actual=99200, PASS
+Unique order lines: Expected=99200, Actual=99200, PASS
+Gross sales preserved: Expected=3661254564.76, Actual=3661254564.76, PASS
+Discount preserved: Expected=364646961.58, Actual=364646961.58, PASS
+Net sales preserved: Expected=3296607603.18, Actual=3296607603.18, PASS
+Missing master references: Expected=0, Actual=0, PASS
+
+RECONCILIATION OBSERVATIONS
+orders_missing_payments: 5,052
+orders_missing_deliveries: 10,071
+unmatched_payment_records: 853
+unmatched_delivery_records: 821
+
+WRITING CURATED DATASETS
+integrated_sales: SAVED
+payment_order_summary: SAVED
+delivery_order_summary: SAVED
+unmatched_payments: SAVED
+unmatched_deliveries: SAVED
+
+OUTPUT VALIDATION
+Integrated records: 99200
+Gross sales: 3661254564.76
+Total discount: 364646961.58
+Net sales: 3296607603.18
+Parquet readback: PASS
+Integration checks: 6/6 PASS
+Elapsed seconds: 6.23
+M3 Integration Result: PASS
+===========================================================================
+M3_Integration: PASS (8.12 seconds)
+
+======================================================================
+STARTING: M6_Parquet_Storage
+======================================================================
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:11:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+======================================================================
+QUICKCART - M6 PARTITIONED PARQUET
+======================================================================
+26/12/25 10:11:44 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+
+[Stage 1:>                                                          (0 + 2) / 2]
+
+                                                                                
+Partitioned Parquet: SAVED
+Compression: Snappy
+Partition column: order_month
+records: 99200 - PASS
+gross_sales: 3661254564.76 - PASS
+discount: 364646961.58 - PASS
+net_sales: 3296607603.18 - PASS
+unique_order_lines: 99200 - PASS
+Parquet readback checks: 5/5 PASS
+
+MONTHLY PARTITION SUMMARY
++-----------+-----------+------------+-----------+------------+
+|order_month|order_lines|gross_sales |discount   |net_sales   |
++-----------+-----------+------------+-----------+------------+
+|2026-01    |8693       |315027345.24|31556849.96|283470495.28|
+|2026-02    |7817       |291906192.98|28772534.78|263133658.20|
+|2026-03    |8616       |316073012.73|31255370.66|284817642.07|
+|2026-04    |8351       |309065640.09|31014669.73|278050970.36|
+|2026-05    |8492       |312536575.15|31014299.26|281522275.89|
+|2026-06    |8329       |308518486.31|30809335.40|277709150.91|
+|2026-07    |8644       |319427946.52|31889334.75|287538611.77|
+|2026-08    |8581       |321290335.48|31738059.30|289552276.18|
+|2026-09    |8212       |302586496.82|30163939.49|272422557.33|
+|2026-10    |8405       |307277635.91|30538016.25|276739619.66|
+|2026-11    |8383       |307714014.10|31039038.24|276674975.86|
+|2026-12    |6677       |249830883.43|24855513.76|224975369.67|
++-----------+-----------+------------+-----------+------------+
+
+Total monthly partitions: 12
+Monthly reconciliation: PASS
+
+PHYSICAL PARTITION DIRECTORIES
+order_month=2026-01
+order_month=2026-02
+order_month=2026-03
+order_month=2026-04
+order_month=2026-05
+order_month=2026-06
+order_month=2026-07
+order_month=2026-08
+order_month=2026-09
+order_month=2026-10
+order_month=2026-11
+order_month=2026-12
+Physical partition validation: PASS
+
+PARTITION PRUNING DEMONSTRATION
+== Physical Plan ==
+* ColumnarToRow (2)
++- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [39]: [order_id#119, product_id#120, customer_id#121, order_line_id#122, order_date#123, quantity#124, unit_price#125, discount#126, channel#127, city#128, source_file#129, gross_amount#130, net_sales#131, customer_name#132, customer_segment#133, customer_city#134, registration_date#135, product_name#136, category#137, brand#138, list_price#139, active_flag#140, payment_attempt_count#141L, successful_payment_amount#142, refunded_payment_amount#143, successful_payment_count#144L, failed_payment_count#145L, latest_payment_date#146, delivery_id#147, dispatch_date#148, delivery_date#149, delivery_status#150, courier_partner#151, delivery_duration_days#152, delivery_record_count#153L, payment_missing#154, delivery_missing#155, payment_status#156, order_month#157]
+Batched: true
+Location: InMemoryFileIndex [file:/Users/nandithagn/Desktop/HCL-QuickCart-PySpark-Data-Engineering/data/curated/sales_partitioned]
+PartitionFilters: [isnotnull(order_month#157), (order_month#157 = 2026-12)]
+ReadSchema: struct<order_id:string,product_id:string,customer_id:string,order_line_id:string,order_date:date,quantity:int,unit_price:decimal(12,2),discount:decimal(14,2),channel:string,city:string,source_file:string,gross_amount:decimal(18,2),net_sales:decimal(18,2),customer_name:string,customer_segment:string,customer_city:string,registration_date:date,product_name:string,category:string,brand:string,list_price:decimal(12,2),active_flag:boolean,payment_attempt_count:bigint,successful_payment_amount:decimal(24,2),refunded_payment_amount:decimal(24,2),successful_payment_count:bigint,failed_payment_count:bigint,latest_payment_date:date,delivery_id:string,dispatch_date:date,delivery_date:date,delivery_status:string,courier_partner:string,delivery_duration_days:int,delivery_record_count:bigint,payment_missing:boolean,delivery_missing:boolean,payment_status:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [39]: [order_id#119, product_id#120, customer_id#121, order_line_id#122, order_date#123, quantity#124, unit_price#125, discount#126, channel#127, city#128, source_file#129, gross_amount#130, net_sales#131, customer_name#132, customer_segment#133, customer_city#134, registration_date#135, product_name#136, category#137, brand#138, list_price#139, active_flag#140, payment_attempt_count#141L, successful_payment_amount#142, refunded_payment_amount#143, successful_payment_count#144L, failed_payment_count#145L, latest_payment_date#146, delivery_id#147, dispatch_date#148, delivery_date#149, delivery_status#150, courier_partner#151, delivery_duration_days#152, delivery_record_count#153L, payment_missing#154, delivery_missing#155, payment_status#156, order_month#157]
+
+
+December order lines: 6677
+December net sales: 224975369.67
+
+Elapsed seconds: 4.51
+M6 Partitioned Parquet Result: PASS
+======================================================================
+M6_Parquet_Storage: PASS (6.55 seconds)
+
+Execution reports generated:
+data/reports/pipeline_execution_summary.csv
+data/reports/pipeline_execution_20261225T044119414510Z.csv
+
+======================================================================
+PIPELINE EXECUTION SUMMARY
+======================================================================
+M1_Ingestion PASS 5.11 seconds
+M2_Cleansing PASS 10.03 seconds
+M3_Integration PASS 8.12 seconds
+M6_Parquet_Storage PASS 6.55 seconds
+Stages passed: 4/4
+Total elapsed seconds: 29.8
+Pipeline Result: PASS
