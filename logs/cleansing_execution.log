@@ -1,0 +1,21 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 09:54:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 27:=============================>                            (4 + 2) / 8]                                                                                =====================================================================================
+QUICKCART - M2 DATA CLEANSING
+=====================================================================================
+customers    Source=  10,020 Clean=  10,000 Rejected=    20 PASS
+products     Source=   1,010 Clean=   1,000 Rejected=    10 PASS
+orders       Source= 100,200 Clean=  99,200 Rejected= 1,000 PASS
+payments     Source=  95,200 Clean=  95,200 Rejected=     0 PASS
+deliveries   Source=  90,000 Clean=  89,950 Rejected=    50 PASS
+-------------------------------------------------------------------------------------
+source_records: 296,430
+clean_records: 295,350
+rejected_records: 1,080
+duplicate_rejections: 230
+Reconciliation checks: 5/5 PASS
+Elapsed seconds: 8.99
+M2 Cleansing Result: PASS
+=====================================================================================
+2026-12-25 09:54:37,486 | INFO | Closing down clientserver connection

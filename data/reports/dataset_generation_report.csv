@@ -1,0 +1,16 @@
+scenario,count
+missing_customer_id,100
+unmatched_customer_id,100
+unmatched_product_id,100
+invalid_quantity,100
+invalid_unit_price,100
+invalid_discount,100
+malformed_order_date,100
+invalid_channel,100
+duplicate_order_line,200
+duplicate_customer,20
+duplicate_product,10
+unmatched_payment,100
+additional_payment_attempt,200
+unmatched_delivery,100
+invalid_delivery_chronology,50

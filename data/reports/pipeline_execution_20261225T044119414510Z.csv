@@ -1,0 +1,5 @@
+run_id,stage,script,status,return_code,elapsed_seconds,log_file
+20261225T044119414510Z,M1_Ingestion,src/ingestion.py,PASS,0,5.11,logs/20261225T044119414510Z_M1_Ingestion.log
+20261225T044119414510Z,M2_Cleansing,src/cleansing.py,PASS,0,10.03,logs/20261225T044119414510Z_M2_Cleansing.log
+20261225T044119414510Z,M3_Integration,src/integration.py,PASS,0,8.12,logs/20261225T044119414510Z_M3_Integration.log
+20261225T044119414510Z,M6_Parquet_Storage,src/parquet_storage.py,PASS,0,6.55,logs/20261225T044119414510Z_M6_Parquet_Storage.log

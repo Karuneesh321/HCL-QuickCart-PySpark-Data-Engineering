@@ -1,0 +1,7 @@
+check,expected,actual,status
+Order-line count preserved,99200,99200,PASS
+Unique order lines,99200,99200,PASS
+Gross sales preserved,3661254564.76,3661254564.76,PASS
+Discount preserved,364646961.58,364646961.58,PASS
+Net sales preserved,3296607603.18,3296607603.18,PASS
+Missing master references,0,0,PASS

@@ -1,0 +1,37 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:05:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/25 10:05:54 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+===========================================================================
+QUICKCART - M3 MULTI-SOURCE INTEGRATION
+===========================================================================
+Order-line count preserved: Expected=99200, Actual=99200, PASS
+Unique order lines: Expected=99200, Actual=99200, PASS
+Gross sales preserved: Expected=3661254564.76, Actual=3661254564.76, PASS
+Discount preserved: Expected=364646961.58, Actual=364646961.58, PASS
+Net sales preserved: Expected=3296607603.18, Actual=3296607603.18, PASS
+Missing master references: Expected=0, Actual=0, PASS
+
+RECONCILIATION OBSERVATIONS
+orders_missing_payments: 5,052
+orders_missing_deliveries: 10,071
+unmatched_payment_records: 853
+unmatched_delivery_records: 821
+
+WRITING CURATED DATASETS
+integrated_sales: SAVED
+payment_order_summary: SAVED
+delivery_order_summary: SAVED
+unmatched_payments: SAVED
+unmatched_deliveries: SAVED
+
+OUTPUT VALIDATION
+Integrated records: 99200
+Gross sales: 3661254564.76
+Total discount: 364646961.58
+Net sales: 3296607603.18
+Parquet readback: PASS
+Integration checks: 6/6 PASS
+Elapsed seconds: 6.42
+M3 Integration Result: PASS
+===========================================================================

@@ -1,0 +1,30 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:21:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/25 10:21:34 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 143:============================>                            (4 + 2) / 8]                                                                                ======================================================================
+QUICKCART - A2 INCREMENTAL PROCESSING
+======================================================================
+Current watermark: 2026-12-25
+orders: source=5000, rejected=0, new=0
+payments: source=4750, rejected=0, new=0
+deliveries: source=4500, rejected=0, new=0
+orders: 104200 + 0 = 104200, duplicates=0, PASS
+payments: 99950 + 0 = 99950, duplicates=0, PASS
+deliveries: 94450 + 0 = 94450, duplicates=0, PASS
+records: 104200 -> 104200, PASS
+gross_sales: 3845929495.70 -> 3845929495.70, PASS
+discount: 382953222.55 -> 382953222.55, PASS
+net_sales: 3462976273.15 -> 3462976273.15, PASS
+Incremental financial checks: 4/4 PASS
+Duplicate order lines: 0
+Missing master references: 0
+No new eligible records
+Existing snapshot preserved
+Watermark unchanged: 2026-12-25
+Total new records: 0
+Cumulative order lines: 104200
+Elapsed seconds: 8.98
+A2 Incremental Processing Result: PASS
+======================================================================
+2026-12-25 10:21:37,414 | INFO | Closing down clientserver connection

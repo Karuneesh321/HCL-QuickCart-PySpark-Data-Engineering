@@ -1,0 +1,16 @@
+===========================================================================
+QUICKCART - DATASET VALIDATION
+===========================================================================
+raw/customers.csv                   Expected= 10,020 Actual= 10,020 PASS
+raw/products.csv                    Expected=  1,010 Actual=  1,010 PASS
+raw/orders.csv                      Expected=100,200 Actual=100,200 PASS
+raw/payments.csv                    Expected= 95,200 Actual= 95,200 PASS
+raw/deliveries.csv                  Expected= 90,000 Actual= 90,000 PASS
+incremental/orders.csv              Expected=  5,000 Actual=  5,000 PASS
+incremental/payments.csv            Expected=  4,750 Actual=  4,750 PASS
+incremental/deliveries.csv          Expected=  4,500 Actual=  4,500 PASS
+---------------------------------------------------------------------------
+Total records: 310,680
+Validation checks: 8/8
+Overall result: PASS
+===========================================================================

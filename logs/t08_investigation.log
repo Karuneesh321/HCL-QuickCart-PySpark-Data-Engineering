@@ -1,0 +1,17 @@
+orders_replay_new_records: 0, PASS
+payments_replay_new_records: 0, PASS
+deliveries_replay_new_records: 0, PASS
+records_unchanged: 104200, PASS
+gross_sales_unchanged: 3845929495.70, PASS
+discount_unchanged: 382953222.55, PASS
+net_sales_unchanged: 3462976273.15, PASS
+checkpoint_unchanged: {'snapshot': 'snapshot_bbc06f25594e', 'watermark': '2026-12-25', 'counts': {'orders': 104200, 'payments': 99950, 'deliveries': 94450}}, PASS
+watermark_unchanged: 2026-12-25, PASS
+
+NAIVE APPEND COUNTERFACTUAL
+Projected naive append rows: 109200
+Actual safe rerun rows: 104200
+Potential duplicates prevented: 5000
+
+T08 checks: 9/9
+T08 Investigation Result: PASS

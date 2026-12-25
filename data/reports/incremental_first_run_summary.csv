@@ -1,0 +1,4 @@
+dataset,source_records,valid_records,rejected_records,new_records,valid_not_loaded
+orders,5000,5000,0,5000,0
+payments,4750,4750,0,4750,0
+deliveries,4500,4500,0,4500,0

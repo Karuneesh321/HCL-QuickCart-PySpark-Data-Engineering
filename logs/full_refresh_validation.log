@@ -1,0 +1,22 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:14:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/25 10:14:19 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 202:============================>                            (2 + 2) / 4]                                                                                [Stage 302:============================>                            (2 + 2) / 4]                                                                                cleaned/customers: 10000 -> 10000, missing=0, additional=0, PASS
+cleaned/products: 1000 -> 1000, missing=0, additional=0, PASS
+cleaned/orders: 99200 -> 99200, missing=0, additional=0, PASS
+cleaned/payments: 95200 -> 95200, missing=0, additional=0, PASS
+cleaned/deliveries: 89950 -> 89950, missing=0, additional=0, PASS
+rejected/customers: 20 -> 20, missing=0, additional=0, PASS
+rejected/products: 10 -> 10, missing=0, additional=0, PASS
+rejected/orders: 1000 -> 1000, missing=0, additional=0, PASS
+rejected/payments: 0 -> 0, missing=0, additional=0, PASS
+rejected/deliveries: 50 -> 50, missing=0, additional=0, PASS
+curated/integrated_sales: 99200 -> 99200, missing=0, additional=0, PASS
+curated/payment_order_summary: 94901 -> 94901, missing=0, additional=0, PASS
+curated/delivery_order_summary: 89851 -> 89851, missing=0, additional=0, PASS
+curated/unmatched_payments: 853 -> 853, missing=0, additional=0, PASS
+curated/unmatched_deliveries: 821 -> 821, missing=0, additional=0, PASS
+curated/sales_partitioned: 99200 -> 99200, missing=0, additional=0, PASS
+Full refresh checks: 16/16
+Full Refresh Validation: PASS

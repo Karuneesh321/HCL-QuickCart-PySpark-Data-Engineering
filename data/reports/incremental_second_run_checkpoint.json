@@ -1,0 +1,9 @@
+{
+    "snapshot": "snapshot_bbc06f25594e",
+    "watermark": "2026-12-25",
+    "counts": {
+        "orders": 104200,
+        "payments": 99950,
+        "deliveries": 94450
+    }
+}

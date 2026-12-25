@@ -1,0 +1,25 @@
+{
+    "pipeline_name": "QuickCart PySpark ETL",
+    "spark_master": "local[2]",
+    "shuffle_partitions": 8,
+    "stages": [
+        {
+            "name": "M1_Ingestion",
+            "script": "src/ingestion.py"
+        },
+        {
+            "name": "M2_Cleansing",
+            "script": "src/cleansing.py"
+        },
+        {
+            "name": "M3_Integration",
+            "script": "src/integration.py"
+        },
+        {
+            "name": "M6_Parquet_Storage",
+            "script": "src/parquet_storage.py"
+        }
+    ],
+    "report_directory": "data/reports",
+    "log_directory": "logs"
+}

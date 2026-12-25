@@ -1,0 +1,46 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:11:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+==========================================================================================
+QUICKCART - M1 DISTRIBUTED INGESTION
+==========================================================================================
+Spark version: 3.5.3
+Spark master: local[2]
+2026-12-25 10:11:21,143 | INFO | Profiling dataset: customers
+customers    Rows=  10,020 Partitions=  1 Duplicates=  20 Missing keys=   0 PASS
+2026-12-25 10:11:22,387 | INFO | Profiling dataset: products
+products     Rows=   1,010 Partitions=  1 Duplicates=  10 Missing keys=   0 PASS
+2026-12-25 10:11:22,568 | INFO | Profiling dataset: orders
+orders       Rows= 100,200 Partitions=  2 Duplicates= 200 Missing keys=   0 PASS
+2026-12-25 10:11:23,136 | INFO | Profiling dataset: payments
+payments     Rows=  95,200 Partitions=  2 Duplicates=   0 Missing keys=   0 PASS
+2026-12-25 10:11:23,413 | INFO | Profiling dataset: deliveries
+deliveries   Rows=  90,000 Partitions=  2 Duplicates=   0 Missing keys=   0 PASS
+2026-12-25 10:11:23,631 | INFO | Report saved: /Users/nandithagn/Desktop/HCL-QuickCart-PySpark-Data-Engineering/data/reports/ingestion_summary.csv
+2026-12-25 10:11:23,631 | INFO | Report saved: /Users/nandithagn/Desktop/HCL-QuickCart-PySpark-Data-Engineering/data/reports/source_column_profile.csv
+
+------------------------------------------------------------------------------------------
+Datasets ingested: 5
+Total source records: 296,430
+Record count checks: 5/5
+Elapsed seconds: 4.12
+M1 Ingestion Result: PASS
+==========================================================================================
+
+ORDERS SOURCE SCHEMA
+root
+ |-- order_id: string (nullable = true)
+ |-- order_line_id: string (nullable = true)
+ |-- order_date: string (nullable = true)
+ |-- customer_id: string (nullable = true)
+ |-- product_id: string (nullable = true)
+ |-- quantity: string (nullable = true)
+ |-- unit_price: string (nullable = true)
+ |-- discount: string (nullable = true)
+ |-- channel: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- _corrupt_record: string (nullable = true)
+ |-- source_file: string (nullable = false)
+
+2026-12-25 10:11:24,092 | INFO | Closing down clientserver connection

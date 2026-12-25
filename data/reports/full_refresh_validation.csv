@@ -1,0 +1,17 @@
+dataset,baseline_count,rerun_count,missing_rows,additional_rows,status
+cleaned/customers,10000,10000,0,0,PASS
+cleaned/products,1000,1000,0,0,PASS
+cleaned/orders,99200,99200,0,0,PASS
+cleaned/payments,95200,95200,0,0,PASS
+cleaned/deliveries,89950,89950,0,0,PASS
+rejected/customers,20,20,0,0,PASS
+rejected/products,10,10,0,0,PASS
+rejected/orders,1000,1000,0,0,PASS
+rejected/payments,0,0,0,0,PASS
+rejected/deliveries,50,50,0,0,PASS
+curated/integrated_sales,99200,99200,0,0,PASS
+curated/payment_order_summary,94901,94901,0,0,PASS
+curated/delivery_order_summary,89851,89851,0,0,PASS
+curated/unmatched_payments,853,853,0,0,PASS
+curated/unmatched_deliveries,821,821,0,0,PASS
+curated/sales_partitioned,99200,99200,0,0,PASS
