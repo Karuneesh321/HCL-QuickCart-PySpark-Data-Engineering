@@ -1,0 +1,9 @@
+==================================================
+QUICKCART - ENVIRONMENT VALIDATION
+Python: 3.11.18
+PySpark: 3.5.3
+Spark: 3.5.3
+Master: local[2]
+Test record count: 1000
+Environment Test: PASS
+==================================================

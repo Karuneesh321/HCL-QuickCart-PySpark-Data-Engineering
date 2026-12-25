@@ -1,0 +1,39 @@
+============================================================
+QUICKCART - DATASET GENERATION
+Random seed: 42
+============================================================
+
+BASE DATASETS
+customers.csv                 10,020 records
+products.csv                   1,010 records
+orders.csv                   100,200 records
+payments.csv                  95,200 records
+deliveries.csv                90,000 records
+Total base records: 296,430
+
+INCREMENTAL BATCH
+orders.csv                     5,000 records
+payments.csv                   4,750 records
+deliveries.csv                 4,500 records
+
+INJECTED SCENARIOS
+missing_customer_id                    100
+unmatched_customer_id                  100
+unmatched_product_id                   100
+invalid_quantity                       100
+invalid_unit_price                     100
+invalid_discount                       100
+malformed_order_date                   100
+invalid_channel                        100
+duplicate_order_line                   200
+duplicate_customer                      20
+duplicate_product                       10
+unmatched_payment                      100
+additional_payment_attempt             200
+unmatched_delivery                     100
+invalid_delivery_chronology             50
+dataset_generation_report.csv         15 records
+
+Total injected scenarios: 1,480
+Dataset generation: SUCCESS
+============================================================
