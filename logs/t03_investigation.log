@@ -1,0 +1,36 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:06:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+======================================================================
+T03 - BEFORE CORRECTION
+======================================================================
+Original order lines: 99200
+Rows after direct join: 99399
+Original net sales: 3296607603.18
+Net sales after direct join: 3303566037.26
+Additional rows: 199
+Inflated net sales: 6958434.08
+
+Example multiplied order lines:
++-------------+-----+
+|order_line_id|count|
++-------------+-----+
+|LINE00011163 |2    |
+|LINE00012385 |2    |
+|LINE00014427 |2    |
+|LINE00017842 |2    |
+|LINE00017871 |2    |
++-------------+-----+
+only showing top 5 rows
+
+
+======================================================================
+T03 - AFTER CORRECTION
+======================================================================
+Corrected order lines: 99200
+Corrected net sales: 3296607603.18
+Remaining additional rows: 0
+Remaining sales inflation: 0.00
+T03 checks: 2/2
+T03 Investigation Result: PASS
+======================================================================

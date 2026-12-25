@@ -1,0 +1,5 @@
+metric,count
+orders_missing_payments,5052
+orders_missing_deliveries,10071
+unmatched_payment_records,853
+unmatched_delivery_records,821
