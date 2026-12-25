@@ -1,0 +1,13 @@
+table,measure,dax,independent_actual,expected,status
+FactOrderLine,Total Orders,DISTINCTCOUNT(FactOrderLine[order_id]),99200,99200,PASS
+FactOrderLine,Order Lines,COUNTROWS(FactOrderLine),99200,99200,PASS
+FactOrderLine,Gross Sales,SUM(FactOrderLine[gross_amount]),3661254564.76,3661254564.76,PASS
+FactOrderLine,Discounts,SUM(FactOrderLine[discount]),364646961.58000004,364646961.58000004,PASS
+FactOrderLine,Net Sales,SUM(FactOrderLine[net_sales]),3296607603.1800003,3296607603.1800003,PASS
+FactOrderLine,Average Order Value,"DIVIDE([Net Sales], [Total Orders])",33231.93148366936,33231.93148366936,PASS
+FactOrder,Orders,COUNTROWS(FactOrder),99200,99200,PASS
+FactOrder,Orders Missing Payment,"CALCULATE(COUNTROWS(FactOrder), FactOrder[payment_missing] = TRUE())",5052,5052,PASS
+FactOrder,Orders Missing Delivery,"CALCULATE(COUNTROWS(FactOrder), FactOrder[delivery_missing] = TRUE())",10071,10071,PASS
+FactOrder,Average Delivery Days,AVERAGE(FactOrder[delivery_duration_days]),3.991670863518382,3.991670863518382,PASS
+Reconciliation,Reconciliation Checks Passed,"CALCULATE(COUNTROWS(Reconciliation), Reconciliation[status] = ""PASS"")",9,9,PASS
+Reconciliation,Reconciliation Checks,COUNTROWS(Reconciliation),9,9,PASS

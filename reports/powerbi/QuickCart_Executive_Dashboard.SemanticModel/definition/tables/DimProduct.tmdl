@@ -1,0 +1,31 @@
+table 'DimProduct'
+
+	column 'product_id'
+		dataType: string
+		sourceColumn: 'product_id'
+		summarizeBy: none
+
+	column 'product_name'
+		dataType: string
+		sourceColumn: 'product_name'
+		summarizeBy: none
+
+	column 'category'
+		dataType: string
+		sourceColumn: 'category'
+		summarizeBy: none
+
+	column 'brand'
+		dataType: string
+		sourceColumn: 'brand'
+		summarizeBy: none
+
+	partition "DimProduct" = m
+		mode: import
+		source =
+			let
+			    Source = #"FactOrderLine",
+			    Selected = Table.SelectColumns(Source, {"product_id", "product_name", "category", "brand"}),
+			    Distinct = Table.Distinct(Selected)
+			in
+			    Distinct

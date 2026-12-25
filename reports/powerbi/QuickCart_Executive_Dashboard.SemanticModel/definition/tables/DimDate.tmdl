@@ -1,0 +1,42 @@
+table 'DimDate'
+
+	column 'Date'
+		dataType: dateTime
+		sourceColumn: 'Date'
+		summarizeBy: none
+
+	column 'Year'
+		dataType: int64
+		sourceColumn: 'Year'
+		summarizeBy: none
+
+	column 'Month Number'
+		dataType: int64
+		sourceColumn: 'Month Number'
+		summarizeBy: none
+
+	column 'Month'
+		dataType: string
+		sourceColumn: 'Month'
+		summarizeBy: none
+
+	column 'Year Month'
+		dataType: string
+		sourceColumn: 'Year Month'
+		summarizeBy: none
+
+	partition "DimDate" = m
+		mode: import
+		source =
+			let
+			    Source = #"FactOrderLine",
+			    MinDate = Date.From(List.Min(Source[order_date])),
+			    MaxDate = Date.From(List.Max(Source[order_date])),
+			    DateList = List.Dates(MinDate, Duration.Days(MaxDate - MinDate) + 1, #duration(1, 0, 0, 0)),
+			    Dates = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+			    Year = Table.AddColumn(Dates, "Year", each Date.Year([Date]), Int64.Type),
+			    MonthNo = Table.AddColumn(Year, "Month Number", each Date.Month([Date]), Int64.Type),
+			    Month = Table.AddColumn(MonthNo, "Month", each Date.ToText([Date], "MMM"), type text),
+			    YearMonth = Table.AddColumn(Month, "Year Month", each Date.ToText([Date], "yyyy-MM"), type text)
+			in
+			    YearMonth

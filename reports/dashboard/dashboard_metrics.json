@@ -1,0 +1,16 @@
+{
+  "orders": 99200,
+  "order_lines": 99200,
+  "gross_sales": 3661254564.76,
+  "discounts": 364646961.58000004,
+  "net_sales": 3296607603.1800003,
+  "unique_order_lines": 99200,
+  "duplicate_order_lines": 0,
+  "orders_missing_payment": 5052,
+  "orders_missing_delivery": 10071,
+  "unmatched_payment_records": 853,
+  "unmatched_delivery_records": 821,
+  "avg_delivery_days": 3.991670863518382,
+  "source": "data\\curated\\integrated_sales",
+  "grain": "one row per order_line_id; order-level measures use one row per order_id"
+}

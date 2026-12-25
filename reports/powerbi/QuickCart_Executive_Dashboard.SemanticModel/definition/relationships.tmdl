@@ -1,0 +1,19 @@
+relationship 46cf3377-85e6-529f-b27b-1e76693196a2
+	fromColumn: 'FactOrderLine'.'product_id'
+	toColumn: 'DimProduct'.'product_id'
+
+relationship 975c3ccf-4e5b-5ae4-a858-2a5a0cfad532
+	fromColumn: 'FactOrderLine'.'customer_id'
+	toColumn: 'DimCustomer'.'customer_id'
+
+relationship 88db26e6-01b1-59a4-b01a-7ca320d590e1
+	fromColumn: 'FactOrderLine'.'order_date'
+	toColumn: 'DimDate'.'Date'
+
+relationship b8fb1861-28b5-5adc-85c6-a31a9aa2126c
+	fromColumn: 'FactOrder'.'customer_id'
+	toColumn: 'DimCustomer'.'customer_id'
+
+relationship 09f16efe-ebf7-5b68-bde6-c93f339a3a38
+	fromColumn: 'FactOrder'.'order_date'
+	toColumn: 'DimDate'.'Date'

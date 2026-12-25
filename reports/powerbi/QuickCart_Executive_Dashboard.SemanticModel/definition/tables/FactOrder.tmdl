@@ -1,0 +1,85 @@
+table 'FactOrder'
+
+	column 'order_id'
+		dataType: string
+		sourceColumn: 'order_id'
+		summarizeBy: none
+
+	column 'order_date'
+		dataType: dateTime
+		sourceColumn: 'order_date'
+		summarizeBy: none
+
+	column 'customer_id'
+		dataType: string
+		sourceColumn: 'customer_id'
+		summarizeBy: none
+
+	column 'customer_name'
+		dataType: string
+		sourceColumn: 'customer_name'
+		summarizeBy: none
+
+	column 'payment_status'
+		dataType: string
+		sourceColumn: 'payment_status'
+		summarizeBy: none
+
+	column 'payment_missing'
+		dataType: boolean
+		sourceColumn: 'payment_missing'
+		summarizeBy: none
+
+	column 'delivery_status'
+		dataType: string
+		sourceColumn: 'delivery_status'
+		summarizeBy: none
+
+	column 'delivery_missing'
+		dataType: boolean
+		sourceColumn: 'delivery_missing'
+		summarizeBy: none
+
+	column 'dispatch_date'
+		dataType: dateTime
+		sourceColumn: 'dispatch_date'
+		summarizeBy: none
+
+	column 'delivery_date'
+		dataType: dateTime
+		sourceColumn: 'delivery_date'
+		summarizeBy: none
+
+	column 'delivery_duration_days'
+		dataType: int64
+		sourceColumn: 'delivery_duration_days'
+		summarizeBy: none
+		formatString: 0.00
+
+	column 'channel'
+		dataType: string
+		sourceColumn: 'channel'
+		summarizeBy: none
+
+	measure 'Orders' = COUNTROWS(FactOrder)
+		formatString: #,##0
+
+	measure 'Orders Missing Payment' = CALCULATE(COUNTROWS(FactOrder), FactOrder[payment_missing] = TRUE())
+		formatString: #,##0
+
+	measure 'Orders Missing Delivery' = CALCULATE(COUNTROWS(FactOrder), FactOrder[delivery_missing] = TRUE())
+		formatString: #,##0
+
+	measure 'Average Delivery Days' = AVERAGE(FactOrder[delivery_duration_days])
+		formatString: 0.00
+
+	partition "FactOrder" = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\ASUS\HCL-QuickCart-PySpark-Data-Engineering\reports\dashboard\order_summary.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"order_date", type date}, {"customer_id", type text}, {"customer_name", type text}, {"payment_status", type text}, {"payment_missing", type logical}, {"delivery_status", type text}, {"delivery_missing", type logical}, {"dispatch_date", type date}, {"delivery_date", type date}, {"delivery_duration_days", Int64.Type}, {"channel", type text}}, "en-US"),
+			    SelectedColumns = Table.SelectColumns(Typed, {"order_id", "order_date", "customer_id", "customer_name", "payment_status", "payment_missing", "delivery_status", "delivery_missing", "dispatch_date", "delivery_date", "delivery_duration_days", "channel"})
+			in
+			    SelectedColumns

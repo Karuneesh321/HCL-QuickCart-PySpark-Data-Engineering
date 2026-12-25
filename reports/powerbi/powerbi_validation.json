@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "json_schema_files": 34,
+  "pages": 5,
+  "visuals": 23,
+  "tables": [
+    "DimCustomer",
+    "DimDate",
+    "DimProduct",
+    "FactOrder",
+    "FactOrderLine",
+    "Reconciliation"
+  ],
+  "relationships": 5,
+  "measures": 12,
+  "measures_independently_reconciled": 12,
+  "desktop_opened": false,
+  "desktop_open_note": "The native computer-use bridge was unavailable in this session."
+}
