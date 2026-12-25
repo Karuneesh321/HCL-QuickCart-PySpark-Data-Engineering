@@ -1,0 +1,15 @@
+test_id,description,expected,actual,status
+TC01,Order-line count preserved after integration,99200,99200,PASS
+TC02,Duplicate business keys in clean orders,0,0,PASS
+TC03,Duplicate integrated order-line keys,0,0,PASS
+TC04,Missing customer references,0,0,PASS
+TC05,Missing product references,0,0,PASS
+TC06,Net sales preserved after integration,3296607603.18,3296607603.18,PASS
+TC07,Order lines with missing payments,5052,5052,PASS
+TC08,Order lines with missing deliveries,10071,10071,PASS
+TC09,Unmatched payment records,853,853,PASS
+TC10,Unmatched delivery records,821,821,PASS
+TC11,Partitioned Parquet record count,99200,99200,PASS
+TC12,Partitioned Parquet net sales,3296607603.18,3296607603.18,PASS
+TC13,Missing order lines after integration,0,0,PASS
+TC14,Unexpected order lines after integration,0,0,PASS

@@ -1,0 +1,5 @@
+test_id,description,expected,actual,status
+TC24,Product aggregation revenue,3296607603.18,3296607603.18,PASS
+TC25,Customer aggregation revenue,3296607603.18,3296607603.18,PASS
+TC26,Final cumulative revenue,3296607603.18,3296607603.18,PASS
+TC27,One latest order per active customer,10000,10000,PASS
