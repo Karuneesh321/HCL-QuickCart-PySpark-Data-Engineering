@@ -1,0 +1,10 @@
+test_id,description,expected,actual,status
+TC15,No duplicate keys in clean customers,0,0,PASS
+TC16,No duplicate keys in clean products,0,0,PASS
+TC17,No duplicate keys in clean orders,0,0,PASS
+TC18,No duplicate keys in clean payments,0,0,PASS
+TC19,No duplicate keys in clean deliveries,0,0,PASS
+TC20,Missing columns in partitioned Parquet,0,0,PASS
+TC21,Unexpected columns in partitioned Parquet,0,0,PASS
+TC22,Data type mismatches,0,0,PASS
+TC23,Order month partition column exists,True,True,PASS

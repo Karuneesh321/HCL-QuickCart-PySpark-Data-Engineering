@@ -1,0 +1,4 @@
+metric,count
+orders_with_multiple_payments,201
+order_lines_missing_payments,5052
+unmatched_payment_records,853
