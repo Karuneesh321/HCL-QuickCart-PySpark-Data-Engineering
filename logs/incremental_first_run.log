@@ -1,0 +1,38 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:17:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/25 10:17:51 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 198:==========================================>              (6 + 2) / 8]                                                                                [Stage 319:==============>                                          (2 + 2) / 8][Stage 319:============================>                            (4 + 2) / 8][Stage 319:==========================================>              (6 + 2) / 8]                                                                                ======================================================================
+QUICKCART - A2 INCREMENTAL PROCESSING
+======================================================================
+Current watermark: 2026-12-24
+orders: source=5000, rejected=0, new=5000
+payments: source=4750, rejected=0, new=4750
+deliveries: source=4500, rejected=0, new=4500
+orders: 99200 + 5000 = 104200, duplicates=0, PASS
+payments: 95200 + 4750 = 99950, duplicates=0, PASS
+deliveries: 89950 + 4500 = 94450, duplicates=0, PASS
+records: 104200 -> 104200, PASS
+gross_sales: 3845929495.70 -> 3845929495.70, PASS
+discount: 382953222.55 -> 382953222.55, PASS
+net_sales: 3462976273.15 -> 3462976273.15, PASS
+Incremental financial checks: 4/4 PASS
+Duplicate order lines: 0
+Missing master references: 0
+orders: SAVED, readback PASS
+payments: SAVED, readback PASS
+deliveries: SAVED, readback PASS
+integrated_sales: SAVED, readback PASS
+payment_order_summary: SAVED, readback PASS
+delivery_order_summary: SAVED, readback PASS
+rejected_orders: SAVED, readback PASS
+rejected_payments: SAVED, readback PASS
+rejected_deliveries: SAVED, readback PASS
+Checkpoint committed successfully
+New watermark: 2026-12-25
+Total new records: 14250
+Cumulative order lines: 104200
+Elapsed seconds: 17.85
+A2 Incremental Processing Result: PASS
+======================================================================
+2026-12-25 10:18:03,035 | INFO | Closing down clientserver connection

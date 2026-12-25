@@ -136,3 +136,44 @@ comparison confirmed that the datasets were unchanged.
 ### Status
 Full-refresh rerun validation: 16/16 PASS.
 Incremental rerun validation remains pending.
+
+### Incremental Replay Investigation
+
+The same incremental batch containing 14250 records
+was deliberately processed twice.
+
+| Metric | First Run | Second Run |
+|---|---:|---:|
+| New orders | 5000 | 0 |
+| New payments | 4750 | 0 |
+| New deliveries | 4500 | 0 |
+| Cumulative order lines | 104200 | 104200 |
+| Net sales | 3462976273.15 | 3462976273.15 |
+
+### Before and After Comparison
+A naive append would produce 109200 order lines,
+including 5000 repeated order lines.
+
+This is a calculated counterfactual, not an executed
+faulty pipeline.
+
+The implemented watermark and business-key filtering
+preserved 104200 order lines with no new duplicates.
+
+### Resolution
+- Watermark-based order selection.
+- Business-key anti joins.
+- Versioned cumulative snapshots.
+- Checkpoint advancement after validation.
+- No-op processing when no eligible records exist.
+
+### Final Status
+- Full-refresh validation: 16/16 PASS.
+- Incremental financial validation: 4/4 PASS.
+- Replay financial validation: 4/4 PASS.
+- Checkpoint equality: PASS.
+
+### Evidence
+- [Replay Evidence](screenshots/Deekshith/30_Incremental_Rerun.png)
+- [Duplicate Prevention](screenshots/Deekshith/31_Incremental_Duplicate_Prevention.png)
+- [Final T08 Report](../data/reports/t08_investigation.csv)
