@@ -1,0 +1,76 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/25 10:09:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/25 10:09:06 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 1:>                                                          (0 + 2) / 2]                                                                                ======================================================================
+QUICKCART - M6 PARTITIONED PARQUET
+======================================================================
+Partitioned Parquet: SAVED
+Compression: Snappy
+Partition column: order_month
+records: 99200 - PASS
+gross_sales: 3661254564.76 - PASS
+discount: 364646961.58 - PASS
+net_sales: 3296607603.18 - PASS
+unique_order_lines: 99200 - PASS
+Parquet readback checks: 5/5 PASS
+
+MONTHLY PARTITION SUMMARY
++-----------+-----------+------------+-----------+------------+
+|order_month|order_lines|gross_sales |discount   |net_sales   |
++-----------+-----------+------------+-----------+------------+
+|2026-01    |8693       |315027345.24|31556849.96|283470495.28|
+|2026-02    |7817       |291906192.98|28772534.78|263133658.20|
+|2026-03    |8616       |316073012.73|31255370.66|284817642.07|
+|2026-04    |8351       |309065640.09|31014669.73|278050970.36|
+|2026-05    |8492       |312536575.15|31014299.26|281522275.89|
+|2026-06    |8329       |308518486.31|30809335.40|277709150.91|
+|2026-07    |8644       |319427946.52|31889334.75|287538611.77|
+|2026-08    |8581       |321290335.48|31738059.30|289552276.18|
+|2026-09    |8212       |302586496.82|30163939.49|272422557.33|
+|2026-10    |8405       |307277635.91|30538016.25|276739619.66|
+|2026-11    |8383       |307714014.10|31039038.24|276674975.86|
+|2026-12    |6677       |249830883.43|24855513.76|224975369.67|
++-----------+-----------+------------+-----------+------------+
+
+Total monthly partitions: 12
+Monthly reconciliation: PASS
+
+PHYSICAL PARTITION DIRECTORIES
+order_month=2026-01
+order_month=2026-02
+order_month=2026-03
+order_month=2026-04
+order_month=2026-05
+order_month=2026-06
+order_month=2026-07
+order_month=2026-08
+order_month=2026-09
+order_month=2026-10
+order_month=2026-11
+order_month=2026-12
+Physical partition validation: PASS
+
+PARTITION PRUNING DEMONSTRATION
+== Physical Plan ==
+* ColumnarToRow (2)
++- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [39]: [order_id#119, product_id#120, customer_id#121, order_line_id#122, order_date#123, quantity#124, unit_price#125, discount#126, channel#127, city#128, source_file#129, gross_amount#130, net_sales#131, customer_name#132, customer_segment#133, customer_city#134, registration_date#135, product_name#136, category#137, brand#138, list_price#139, active_flag#140, payment_attempt_count#141L, successful_payment_amount#142, refunded_payment_amount#143, successful_payment_count#144L, failed_payment_count#145L, latest_payment_date#146, delivery_id#147, dispatch_date#148, delivery_date#149, delivery_status#150, courier_partner#151, delivery_duration_days#152, delivery_record_count#153L, payment_missing#154, delivery_missing#155, payment_status#156, order_month#157]
+Batched: true
+Location: InMemoryFileIndex [file:/Users/nandithagn/Desktop/HCL-QuickCart-PySpark-Data-Engineering/data/curated/sales_partitioned]
+PartitionFilters: [isnotnull(order_month#157), (order_month#157 = 2026-12)]
+ReadSchema: struct<order_id:string,product_id:string,customer_id:string,order_line_id:string,order_date:date,quantity:int,unit_price:decimal(12,2),discount:decimal(14,2),channel:string,city:string,source_file:string,gross_amount:decimal(18,2),net_sales:decimal(18,2),customer_name:string,customer_segment:string,customer_city:string,registration_date:date,product_name:string,category:string,brand:string,list_price:decimal(12,2),active_flag:boolean,payment_attempt_count:bigint,successful_payment_amount:decimal(24,2),refunded_payment_amount:decimal(24,2),successful_payment_count:bigint,failed_payment_count:bigint,latest_payment_date:date,delivery_id:string,dispatch_date:date,delivery_date:date,delivery_status:string,courier_partner:string,delivery_duration_days:int,delivery_record_count:bigint,payment_missing:boolean,delivery_missing:boolean,payment_status:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [39]: [order_id#119, product_id#120, customer_id#121, order_line_id#122, order_date#123, quantity#124, unit_price#125, discount#126, channel#127, city#128, source_file#129, gross_amount#130, net_sales#131, customer_name#132, customer_segment#133, customer_city#134, registration_date#135, product_name#136, category#137, brand#138, list_price#139, active_flag#140, payment_attempt_count#141L, successful_payment_amount#142, refunded_payment_amount#143, successful_payment_count#144L, failed_payment_count#145L, latest_payment_date#146, delivery_id#147, dispatch_date#148, delivery_date#149, delivery_status#150, courier_partner#151, delivery_duration_days#152, delivery_record_count#153L, payment_missing#154, delivery_missing#155, payment_status#156, order_month#157]
+
+
+December order lines: 6677
+December net sales: 224975369.67
+
+Elapsed seconds: 4.52
+M6 Partitioned Parquet Result: PASS
+======================================================================

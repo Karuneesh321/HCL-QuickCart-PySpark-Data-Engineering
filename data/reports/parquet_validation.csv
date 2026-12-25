@@ -1,0 +1,6 @@
+check,expected,actual,status
+records,99200,99200,PASS
+gross_sales,3661254564.76,3661254564.76,PASS
+discount,364646961.58,364646961.58,PASS
+net_sales,3296607603.18,3296607603.18,PASS
+unique_order_lines,99200,99200,PASS
