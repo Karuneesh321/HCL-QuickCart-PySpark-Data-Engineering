@@ -1,0 +1,10 @@
+check,expected,actual,status
+Order-line count vs integration report,99200.0,99200.0,PASS
+Unique order lines vs integration report,99200.0,99200.0,PASS
+Gross sales vs integration report,3661254564.76,3661254564.76,PASS
+Discount vs integration report,364646961.58,364646961.58,PASS
+Net sales vs integration report,3296607603.18,3296607603.18,PASS
+Missing payment orders vs reconciliation,5052.0,5052.0,PASS
+Missing delivery orders vs reconciliation,10071.0,10071.0,PASS
+Unmatched payment records vs reconciliation,853.0,853.0,PASS
+Unmatched delivery records vs reconciliation,821.0,821.0,PASS
