@@ -1,6 +1,6 @@
 # Deekshith R - Execution Evidence
 
-Total screenshots: 32
+Total screenshots: 33
 
 | No. | Evidence | Screenshot |
 |---|---|---|
@@ -36,3 +36,4 @@ Total screenshots: 32
 | 30 | Incremental Rerun | [View](screenshots/Deekshith/30_Incremental_Rerun.png) |
 | 31 | Incremental Duplicate Prevention | [View](screenshots/Deekshith/31_Incremental_Duplicate_Prevention.png) |
 | 32 | T08 Final Validation | [View](screenshots/Deekshith/32_T08_Final_Validation.png) |
+| 33 | Final GitHub Publication | [View](screenshots/Deekshith/33_Final_GitHub_Publication.png) |
