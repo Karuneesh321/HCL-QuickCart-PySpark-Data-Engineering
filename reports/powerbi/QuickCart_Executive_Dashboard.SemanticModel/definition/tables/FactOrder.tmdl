@@ -79,7 +79,7 @@ table 'FactOrder'
 			let
 			    Source = Csv.Document(File.Contents("C:\Users\ASUS\HCL-QuickCart-PySpark-Data-Engineering\reports\dashboard\order_summary.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"order_date", date}, {"customer_id", type text}, {"customer_name", type text}, {"payment_status", type text}, {"payment_missing", type logical}, {"delivery_status", type text}, {"delivery_missing", type logical}, {"dispatch_date", date}, {"delivery_date", date}, {"delivery_duration_days", Int64.Type}, {"channel", type text}}, "en-US"),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"order_date", type date}, {"customer_id", type text}, {"customer_name", type text}, {"payment_status", type text}, {"payment_missing", type logical}, {"delivery_status", type text}, {"delivery_missing", type logical}, {"dispatch_date", type date}, {"delivery_date", type date}, {"delivery_duration_days", Int64.Type}, {"channel", type text}}, "en-US"),
 			    SelectedColumns = Table.SelectColumns(Typed, {"order_id", "order_date", "customer_id", "customer_name", "payment_status", "payment_missing", "delivery_status", "delivery_missing", "dispatch_date", "delivery_date", "delivery_duration_days", "channel"})
 			in
 			    SelectedColumns
